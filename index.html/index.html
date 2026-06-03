@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黑風二手服飾平台</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  background:#07100b;
+  color:#e8dfc8;
+}
+header{
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#050805;
+  border-bottom:1px solid #334432;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{
+  font-size:30px;
+  font-weight:900;
+  color:#d8b35f;
+}
+nav button{
+  background:none;
+  border:0;
+  color:#c7bea5;
+  margin-left:18px;
+  cursor:pointer;
+}
+.hero{
+  padding:90px 8%;
+  background:
+  linear-gradient(90deg,#07100b 40%,rgba(7,16,11,.45)),
+  url("https://images.unsplash.com/photo-1519415943484-9fa1873496d4?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-position:center;
+}
+.hero h1{
+  font-size:72px;
+  margin:0;
+  color:#d8b35f;
+  line-height:1.05;
+}
+.hero p{
+  max-width:580px;
+  line-height:1.8;
+  font-size:18px;
+}
+.btn{
+  padding:13px 24px;
+  background:#1f4a32;
+  border:1px solid #d8b35f;
+  color:white;
+  cursor:pointer;
+  margin:6px 6px 6px 0;
+}
+section{padding:55px 8%}
+h2{
+  color:#d8b35f;
+  font-size:34px;
+}
+.filters button{
+  padding:10px 18px;
+  margin:5px;
+  background:#111b14;
+  color:#d8b35f;
+  border:1px solid #3b4d37;
+  cursor:pointer;
+}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
+}
+.card{
+  background:#101914;
+  border:1px solid #344235;
+  border-radius:10px;
+  padding:18px;
+}
+.card img{
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  border-radius:8px;
+  filter:brightness(.82);
+}
+.code{
+  color:#8f9c87;
+  font-size:13px;
+  letter-spacing:1px;
+}
+.price{
+  color:#d8b35f;
+  font-size:22px;
+  font-weight:bold;
+  margin:10px 0;
+}
+.stock{
+  color:#c7bea5;
+  font-size:14px;
+}
+.cart{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:#d8b35f;
+  color:#07100b;
+  padding:15px 20px;
+  border-radius:50px;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:20;
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  justify-content:center;
+  align-items:center;
+  z-index:99;
+}
+.modal-box{
+  width:90%;
+  max-width:520px;
+  background:#101914;
+  border:1px solid #d8b35f;
+  padding:30px;
+  border-radius:12px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  margin:8px 0 16px;
+  background:#07100b;
+  border:1px solid #40513c;
+  color:#e8dfc8;
+}
+.warning{
+  color:#e6aaa0;
+  border:1px solid #803333;
+  background:#1a0808;
+  padding:16px;
+  margin-top:20px;
+  line-height:1.8;
+}
+footer{
+  padding:30px 8%;
+  color:#888;
+  border-top:1px solid #334432;
+}
+#orderResult{
+  color:#ff6b6b;
+  font-size:28px;
+  font-weight:900;
+  text-align:center;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">黑風</div>
+  <nav>
+    <button onclick="scrollToSection('products')">商品</button>
+    <button onclick="scrollToSection('recycle')">收購</button>
+    <button onclick="openModal()">特殊服務</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>黑風一出<br>衣物無蹤</h1>
+  <p>
+    由黑熊精代言的二手服飾平台，專門蒐羅古著、佛衣會選品與黑風山神秘回收物。
+    這裡不是普通二手店，而是一間介於妖怪倉庫、地下選物與荒謬黑市之間的虛構品牌。
+  </p>
+  <button class="btn" onclick="scrollToSection('products')">瀏覽商品</button>
+  <button class="btn" onclick="openModal()">特殊服務</button>
+</div>
+
+<section id="products">
+  <h2>最新上架</h2>
+
+  <div class="filters">
+    <button onclick="filterItems('all')">全部</button>
+    <button onclick="filterItems('古著')">古著</button>
+    <button onclick="filterItems('佛衣會')">佛衣會</button>
+    <button onclick="filterItems('神秘商品')">神秘商品</button>
+    <button onclick="filterItems('已售出')">已售出</button>
+  </div>
+
+  <div class="products">
+
+    <div class="card item" data-type="佛衣會">
+      <img src="https://images.unsplash.com/photo-1590736704728-f4730bb30770?auto=format&fit=crop&w=900&q=80">
+      <p class="code">BF-001｜佛衣會限定</p>
+      <h3>錦襴袈裟・復刻披肩</h3>
+      <p>靈感來自黑熊精偷走的唐僧袈裟，金線紋理，適合正式祭典與深夜出沒。</p>
+      <div class="price">NT$ 9,999</div>
+      <p class="stock">庫存：1 件｜來源：觀音院周邊回收</p>
+      <button class="btn" onclick="addCart()">加入購物車</button>
+    </div>
+
+    <div class="card item" data-type="古著">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80">
+      <p class="code">BF-024｜黑風山古著</p>
+      <h3>黑風山夜行外套</h3>
+      <p>刷舊深色布料，低調、耐穿，適合山林、巷弄與不想被認出的場合。</p>
+      <div class="price">NT$ 1,580</div>
+      <p class="stock">庫存：3 件｜狀態：A級良品</p>
+      <button class="btn" onclick="addCart()">加入購物車</button>
+    </div>
+
+    <div class="card item" data-type="佛衣會">
+      <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=900&q=80">
+      <p class="code">BF-035｜佛衣會選品</p>
+      <h3>禪意金線襯衫</h3>
+      <p>帶有微弱佛光感的金線刺繡襯衫，黑熊精親自鑑定，適合談禪吟詩。</p>
+      <div class="price">NT$ 2,200</div>
+      <p class="stock">庫存：2 件｜狀態：近全新</p>
+      <button class="btn" onclick="addCart()">加入購物車</button>
+    </div>
+
+    <div class="card item" data-type="神秘商品">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80">
+      <p class="code">BF-066｜神秘回收</p>
+      <h3>黑風吊牌選物包</h3>
+      <p>內容物隨機，可能是古著、配件，也可能是黑熊精不願說明來源的衣物。</p>
+      <div class="price">NT$ 880</div>
+      <p class="stock">庫存：7 包｜狀態：未知</p>
+      <button class="btn" onclick="addCart()">加入購物車</button>
+    </div>
+
+    <div class="card item" data-type="古著">
+      <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80">
+      <p class="code">BF-071｜山林系古著</p>
+      <h3>黑熊精工作背心</h3>
+      <p>多口袋設計，可收納佛珠、估價單、吊牌與各式神秘小物。</p>
+      <div class="price">NT$ 1,280</div>
+      <p class="stock">庫存：4 件｜狀態：B級刷舊</p>
+      <button class="btn" onclick="addCart()">加入購物車</button>
+    </div>
+
+    <div class="card item" data-type="已售出">
+      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80">
+      <p class="code">BF-999｜已售出</p>
+      <h3>唐長老同款白袍</h3>
+      <p>經典白色長袍，據說穿上後容易被妖怪注意。已售出，暫不補貨。</p>
+      <div class="price">SOLD OUT</div>
+      <p class="stock">庫存：0 件｜狀態：不可追蹤</p>
+      <button class="btn" onclick="soldOut()">查看詳情</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="recycle">
+  <h2>衣物收購估價</h2>
+
+  <div class="card">
+    <label>衣物類型</label>
+    <select id="clothType">
+      <option value="300">普通二手衣</option>
+      <option value="800">古著外套</option>
+      <option value="1500">佛衣會選品</option>
+      <option value="3000">神秘特殊商品</option>
+    </select>
+
+    <label>衣物狀態</label>
+    <select id="condition">
+      <option value="1">普通</option>
+      <option value="1.3">良好</option>
+      <option value="1.8">稀有</option>
+      <option value="2.5">來源可疑但很有故事</option>
+    </select>
+
+    <button class="btn" onclick="estimate()">立即估價</button>
+    <h3 id="estimateResult">估價結果：尚未估價</h3>
+  </div>
+</section>
+
+<section>
+  <h2>關於黑熊精</h2>
+  <p style="line-height:2;max-width:760px">
+    黑熊精原為《西遊記》中居於黑風山的妖怪，喜愛談禪吟詩，甚至吃素修行，
+    卻因偷走唐僧的錦襴袈裟而成為本平台的品牌靈感。
+    黑風二手服飾平台將他的收藏慾、黑風山意象與佛衣會概念，
+    轉化成一間充滿黑色幽默的虛構二手服飾品牌。
+  </p>
+
+  <div class="warning">
+    ※ 本網站為課堂設計與虛構品牌展示。所有非法、偷竊或非自願取得物品之設定皆為黑色幽默敘事，不代表真實服務。
+  </div>
+</section>
+
+<div class="cart" id="cart" onclick="openCheckout()">購物車：0｜結帳</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2>特殊服務</h2>
+    <p>此功能僅為虛構品牌世界觀展示，不提供任何真實非法服務。</p>
+
+    <label>想尋找的商品描述</label>
+    <textarea placeholder="例如：錦襴袈裟、黑色古著外套、佛衣會限定襯衫"></textarea>
+
+    <label>風格偏好</label>
+    <select>
+      <option>黑風山系</option>
+      <option>古著選物</option>
+      <option>佛衣會限定</option>
+      <option>神秘收藏</option>
+    </select>
+
+    <button class="btn" onclick="fakeOrder()">送出虛構委託</button>
+    <button class="btn" onclick="closeModal()">關閉</button>
+
+    <p id="modalResult"></p>
+  </div>
+</div>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <h2>黑風結帳系統</h2>
+
+    <p>
+      目前購物車共有
+      <span id="checkoutCount">0</span>
+      件商品
+    </p>
+
+    <label>收件人姓名</label>
+    <input type="text" placeholder="請輸入姓名">
+
+    <label>收件地址</label>
+    <input type="text" placeholder="請輸入地址">
+
+    <button class="btn" onclick="submitOrder()">確認下單</button>
+    <button class="btn" onclick="closeCheckout()">取消</button>
+
+    <h3 id="orderResult"></h3>
+  </div>
+</div>
+
+<footer>
+  黑風二手服飾平台｜Fictional Brand Design｜僅供設計作品展示
+</footer>
+
+<script>
+let cartCount = 0;
+
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function addCart(){
+  cartCount++;
+  document.getElementById("cart").innerText =
+  "購物車：" + cartCount + "｜結帳";
+}
+
+function filterItems(type){
+  const items = document.querySelectorAll(".item");
+
+  items.forEach(item=>{
+    if(type === "all" || item.dataset.type === type){
+      item.style.display = "block";
+    }else{
+      item.style.display = "none";
+    }
+  });
+}
+
+function estimate(){
+  const type = Number(document.getElementById("clothType").value);
+  const condition = Number(document.getElementById("condition").value);
+  const result = Math.round(type * condition);
+
+  document.getElementById("estimateResult").innerText =
+  "估價結果：約 NT$ " + result;
+}
+
+function openModal(){
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display = "none";
+}
+
+function fakeOrder(){
+  document.getElementById("modalResult").innerText =
+  "黑熊精已收到你的虛構委託，正在黑風山資料庫中搜尋相似商品。";
+}
+
+function openCheckout(){
+  document.getElementById("checkoutCount").innerText = cartCount;
+  document.getElementById("checkoutModal").style.display = "flex";
+}
+
+function closeCheckout(){
+  document.getElementById("checkoutModal").style.display = "none";
+}
+
+function submitOrder(){
+  document.getElementById("orderResult").innerHTML =
+  "你是變態嗎？<br><br>黑熊精已將您的訂單提交至佛衣會審核中。";
+}
+
+function soldOut(){
+  alert("此商品已售出。黑熊精表示：這件真的不能再偷一次。");
+}
+</script>
+
+</body>
+</html>python3 -m http.server 8000
